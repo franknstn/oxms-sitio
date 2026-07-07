@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio | DoYouWannaGetHigh?</title>
+<style>
+  :root{
+    --bg: #121213;
+    --bg-alt: #1b1b1d;
+    --card: #1f2023;
+    --ink: #eae7e1;
+    --ink-dim: #a8a5a0;
+    --line: #35343a;
+    --accent: #b23a2f;       
+    --accent-dim: #7a2b24;
+    --focus: #e0c48c;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: 'Iowan Old Style','Georgia',serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.eyebrow{ font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+  a{ color:inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,18,19,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:24px;
+  }
+  .logo{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-weight:800; letter-spacing:0.12em; font-size:1.1rem;
+    color:var(--ink);
+  }
+  .logo span{ color:var(--accent); }
+  nav ul{
+    list-style:none; display:flex; gap:28px; margin:0; padding:0;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:0.85rem; letter-spacing:0.04em; text-transform:uppercase;
+  }
+  nav a{ text-decoration:none; color:var(--ink-dim); transition:color .2s; }
+  nav a:hover{ color:var(--ink); }
+  .nav-toggle{ display:none; background:none;border:1px solid var(--line);color:var(--ink);
+    padding:8px 12px; font-size:1rem; border-radius:4px; }
+
+  .hero{
+    max-width:1180px; margin:0 auto; padding: 88px 24px 60px;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; margin:0 0 18px;
+  }
+  .hero h1{
+    font-family:'Iowan Old Style','Georgia',serif;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.05; margin:0 0 22px; font-weight:400; letter-spacing:-0.01em;
+  }
+  .hero p.lead{
+    font-size:1.08rem; color:var(--ink-dim); max-width:52ch; margin:0;
+  }
+  .hero-audio{
+    background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px;
+  }
+  .hero-audio p{ margin:0 0 12px; font-size:0.85rem; color:var(--ink-dim);
+    font-family:'Helvetica Neue',Arial,sans-serif; text-transform:uppercase; letter-spacing:0.08em; }
+  .hero-audio iframe{ width:100%; height:152px; border:0; border-radius:8px; }
+
+  section{ padding:72px 24px; }
+  .section-inner{ max-width:900px; margin:0 auto; }
+  .section-wide .section-inner{ max-width:1180px; }
+  section:nth-of-type(odd){ background:var(--bg); }
+  section.alt{ background:var(--bg-alt); }
+  .section-head{ margin-bottom:36px; }
+  .section-head .eyebrow{ margin-bottom:10px; }
+  .section-head h2{
+    font-size:clamp(1.7rem, 3vw, 2.2rem); font-weight:800; margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .testimonio{
+    border-left:3px solid var(--accent-dim);
+    padding: 4px 0 4px 24px; margin: 0 0 40px;
+    font-style: italic; color: var(--ink);
+    font-size:1.02rem;
+  }
+  .testimonio p{ margin:0 0 10px; }
+
+  .droga{
+    border:1px solid var(--line); border-radius:10px; background:var(--card);
+    margin-bottom:16px; overflow:hidden;
+  }
+  .droga summary{
+    cursor:pointer; list-style:none; padding:20px 24px;
+    font-family:'Helvetica Neue',Arial,sans-serif; font-weight:700;
+    font-size:1.05rem; letter-spacing:0.02em;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .droga summary::-webkit-details-marker{ display:none; }
+  .droga summary::after{
+    content:"+"; font-size:1.4rem; color:var(--accent); flex-shrink:0;
+    transition: transform .2s;
+  }
+  .droga[open] summary::after{ content:"–"; }
+  .droga .droga-body{
+    padding: 0 24px 24px; color:var(--ink-dim); font-size:0.98rem;
+  }
+  .droga .droga-body ul{ padding-left:1.1em; margin:12px 0; }
+  .droga .droga-body li{ margin-bottom:6px; }
+  .droga .tag{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:0.68rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);
+    border:1px solid var(--accent-dim); padding:2px 8px; border-radius:20px;
+  }
+
+  .video-frame{
+    aspect-ratio:16/10; background:linear-gradient(160deg,#232326,#141416);
+    border:1px solid var(--line); border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    max-width:520px; margin: 0 auto;
+  }
+  .video-frame img{ max-width:100%; border-radius:12px; display:block; }
+  .video-note{ text-align:center; color:var(--ink-dim); max-width:640px; margin: 24px auto 0; }
+
+  .pasos{ counter-reset: paso; list-style:none; margin:0; padding:0; }
+  .pasos li{
+    counter-increment: paso;
+    position:relative; padding: 0 0 30px 56px; margin-bottom:6px;
+    border-left: 1px solid var(--line);
+  }
+  .pasos li:last-child{ border-left-color:transparent; }
+  .pasos li::before{
+    content: counter(paso);
+    position:absolute; left:-19px; top:0;
+    width:38px; height:38px; border-radius:50%;
+    background:var(--accent-dim); color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Helvetica Neue',Arial,sans-serif; font-weight:800; font-size:0.95rem;
+    border: 3px solid var(--bg-alt);
+  }
+  .pasos h3{
+    margin:0 0 6px; font-size:1.08rem;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .pasos p{ margin:0; color:var(--ink-dim); font-size:0.98rem; }
+  .pasos-nota{
+    margin-top:36px; padding:18px 20px; border-radius:8px;
+    background:rgba(178,58,47,0.08); border:1px solid var(--accent-dim);
+    font-size:0.95rem;
+  }
+
+  .contacto-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px;
+  }
+  .contacto-card{
+    background:var(--card); border:1px solid var(--line); border-radius:10px; padding:26px;
+  }
+  .contacto-card h3{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:0.95rem;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-dim);
+    margin:0 0 10px;
+  }
+  .contacto-card a{ color:var(--focus); text-decoration:none; word-break:break-all; }
+  .contacto-card a:hover{ text-decoration:underline; }
+  .contacto-card ul{ margin:8px 0 0; padding-left:1.1em; }
+  .contacto-card li{ margin-bottom:8px; }
+
+  .suscribe{
+    margin-top:56px; text-align:center; padding: 40px 24px;
+    background:var(--bg-alt); border-radius:12px; border:1px solid var(--line);
+  }
+  .suscribe h3{ font-family:'Helvetica Neue',Arial,sans-serif; margin:0 0 16px; }
+  .suscribe form{
+    display:flex; gap:10px; max-width:420px; margin:0 auto; flex-wrap:wrap; justify-content:center;
+  }
+  .suscribe input[type=email]{
+    flex:1; min-width:220px; padding:12px 14px; border-radius:6px;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink);
+    font-size:0.95rem;
+  }
+  .suscribe button{
+    padding:12px 22px; border-radius:6px; border:none;
+    background:var(--accent); color:#fff; font-weight:700; cursor:pointer;
+    font-family:'Helvetica Neue',Arial,sans-serif; letter-spacing:0.03em;
+  }
+  .suscribe button:hover{ background:var(--accent-dim); }
+  .suscribe .confirm{ display:none; margin-top:14px; color:var(--focus); font-size:0.9rem; }
+
+  footer{
+    padding:32px 24px; text-align:center; color:var(--ink-dim);
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:0.82rem;
+    border-top:1px solid var(--line);
+  }
+  footer a{ color:var(--ink-dim); text-decoration:underline; }
+
+  @media (max-width: 860px){
+    .hero{ grid-template-columns:1fr; padding-top:36px; }
+    .contacto-grid{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .nav-toggle{ display:inline-block; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">OXM<span>S</span></div>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#consecuencias">Consecuencias</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#ayuda">Ayuda a un adicto</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<section id="inicio" class="section-wide">
+  <div class="section-inner hero">
+    <div>
+      <p class="eyebrow">OXMS · Prevención de adicciones</p>
+      <h1>Do you wanna get high?</h1>
+      <p class="lead">Apuesto a que se siente genial, no lo voy a negar. No estamos aquí para decirte que no te drogues, ni nada por el estilo, qué aburrido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Testimonios</p>
+      <h2>Voces reales</h2>
+    </div>
+
+    <div class="testimonio">
+      <p>"Consumí cristal de los catorce a los diecisiete años, gracias a Dios dejé de consumir hace cuatro años, pero esa maldita droga me dejó secuelas muy feas. Una de ellas es mi carácter, de todo me enojo y todo lo quiero solucionar a golpes. Antes tuve una pareja, duré dos años con él, sufrí golpes, insultos y humillaciones, hasta que lo dejé. Ahora tengo otra pareja, siempre me enojo con él y lo corro de la casa, lo golpeo, lo trato muy mal, y no siento nada; el otro día me le fui a los golpes a mi hermana, la dejé tirada, casi desmayada, y me asusta no sentir nada, ni remordimiento, ni arrepentimiento, me doy cuenta que soy una loca neurótica, pero no encuentro la fuerza para cambiar".</p>
+    </div>
+
+    <div class="testimonio">
+      <p>"Yo sé lo que es vivir con un adicto al cristal, pero gracias a Dios tomé la mejor decisión, por mí y por mis hijos. La última vez que discutimos, me tomó del cuello y pensé que me iba a matar".</p>
+    </div>
+
+    <div class="testimonio">
+      <p>"Le escribo porque no tengo con quien hablar, cada día me siento más solo, acorralado e insatisfecho, he pedido ayuda, me dan consejos, incluso he asistido a grupos AA, pero ni esto, ni aquello me motivan para dejar de consumir cristal. Incluso le pedí a un compañero que fuera mi padrino, pero el día en que quedamos de vernos, no fui; después de eso, dejé de asistir al grupo, no sé, me daba vergüenza o miedo de escuchar mis verdades".</p>
+    </div>
+  </div>
+</section>
+
+<section id="consecuencias">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Funciones</p>
+      <h2>Sustancias y sus consecuencias</h2>
+    </div>
+
+    <details class="droga" open>
+      <summary>Heroína <span class="tag">Opioide</span></summary>
+      <div class="droga-body">
+        <p>La heroína es una droga altamente adictiva. Al principio, sus efectos son muy placenteros, lo que propicia una conducta de consumo continuado y repetido. Este consumo continuado provoca rápidamente un fenómeno de tolerancia: para conseguir el mismo efecto o evitar los síntomas de abstinencia, el adicto necesita dosis cada vez más altas, siendo necesarias hasta 10 veces más al cabo de cierto tiempo de consumo.</p>
+        <p><strong>Efectos a corto plazo:</strong></p>
+        <ul>
+          <li>Aumento de la vigilia y la actividad física.</li>
+          <li>Disminución del apetito.</li>
+          <li>Enfermedades o infecciones (VIH, Hepatitis).</li>
+          <li>Respiración acelerada.</li>
+          <li>Ritmo cardíaco rápido o irregular.</li>
+          <li>Presión arterial y temperatura corporal elevadas.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="droga">
+      <summary>Krokodil <span class="tag">Opioide sintético</span></summary>
+      <div class="droga-body">
+        <p>El efecto del "Krokodil" es bastante efímero: mientras que el efecto de la heroína dura varias horas, el del krokodil dura entre 90 minutos y 2 horas, lo que induce a sus usuarios a inyectarse varias veces por día, aumentando aún más el daño causado.</p>
+        <p>El grado de daño sobre los tejidos es tan elevado que la expectativa de vida de los adictos a esta mezcla suele ser tan baja como dos o tres años. La carne se torna de color grisáceo, con un aspecto escamoso, y se va desprendiendo poco a poco, dando paso a los huesos y mostrando severos grados de putrefacción.</p>
+      </div>
+    </details>
+
+    <details class="droga">
+      <summary>Fentanilo <span class="tag">Opioide sintético</span></summary>
+      <div class="droga-body">
+        <p>El fentanilo es un opioide sintético hasta 50 veces más fuerte que la heroína y 100 veces más fuerte que la morfina. Es la droga más frecuentemente involucrada en las muertes por sobredosis y puede ser mortal hasta en dosis pequeñas. Más de 150 personas mueren cada día por sobredosis relacionadas con opioides sintéticos como el fentanilo.</p>
+        <p>Existen dos tipos: el fentanilo farmacéutico, recetado por médicos para tratar dolor intenso, y el fentanilo fabricado ilícitamente, vinculado a la mayoría de sobredosis recientes. Las drogas mezcladas con fentanilo son extremadamente peligrosas: no se puede ver, oler ni saborear, por lo que es casi imposible saber si una sustancia lo contiene sin usar tiras de prueba, baratas y con resultados en 5 minutos o menos.</p>
+      </div>
+    </details>
+
+    <details class="droga">
+      <summary>Crack <span class="tag">Estimulante</span></summary>
+      <div class="droga-body">
+        <p>El crack es una sustancia psicoactiva creada a partir de clorhidrato de cocaína y bicarbonato sódico. Se consume fumado en pequeños tubos de vidrio y tiene un efecto inmediato, actuando en aproximadamente 10 segundos. Está considerada la forma de cocaína más adictiva, capaz de generar dependencia psicológica incluso en quienes la prueban por primera vez.</p>
+        <p>Sus efectos iniciales son breves: euforia, placer o aumento de energía, además de estimular el sistema nervioso y circulatorio. Sin embargo, es mucho más dañino que la cocaína regular, con graves efectos adversos potencialmente mortales a nivel cardiovascular, psicológico, hepático y pulmonar.</p>
+      </div>
+    </details>
+
+    <details class="droga">
+      <summary>LSD <span class="tag">Alucinógeno</span></summary>
+      <div class="droga-body">
+        <p>El LSD, o Dietilamida de Ácido Lisérgico, es una droga alucinógena sintética que tuvo usos terapéuticos hace algunas décadas, hasta que se comprobaron sus efectos sobre la salud y su potencial de abuso. Puede complicar problemas mentales como depresión, ansiedad y esquizofrenia.</p>
+        <p>Luego de usarlo, las personas pueden tener visiones retrospectivas en las que ven u oyen elementos de un viaje previo. Su uso prolongado puede significar que la persona nunca vuelva a tener una vida completamente normal.</p>
+      </div>
+    </details>
+
+    <details class="droga">
+      <summary>Marihuana <span class="tag">Cannabis</span></summary>
+      <div class="droga-body">
+        <p>La marihuana se compone de las hojas, flores y brotes de la planta cannabis sativa. Aunque se usa con fines medicinales para tratar dolor, rigidez muscular, náuseas y falta de apetito, su consumo también conlleva riesgos:</p>
+        <ul>
+          <li>Problemas de memoria y aprendizaje.</li>
+          <li>Peores resultados académicos.</li>
+          <li>Abandono prematuro de los estudios.</li>
+          <li>Dependencia (7–10% de quienes la prueban).</li>
+          <li>Trastornos emocionales (ansiedad, depresión) y de la personalidad.</li>
+          <li>Enfermedades broncopulmonares y ciertos tipos de cáncer.</li>
+          <li>Trastornos del ritmo cardíaco.</li>
+          <li>Psicosis y esquizofrenia.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="droga">
+      <summary>Metanfetamina <span class="tag">Estimulante</span></summary>
+      <div class="droga-body">
+        <p>Dado que el "high" de esta droga empieza y termina rápidamente, el consumo suele darse en una modalidad de "exceso y derrumbe", o incluso en "corridas" de varios días sin comer ni dormir. El consumo a largo plazo trae consecuencias graves:</p>
+        <ul>
+          <li>Pérdida excesiva de peso y adicción.</li>
+          <li>Problemas dentales graves.</li>
+          <li>Comezón intensa que lleva a lesiones en la piel.</li>
+          <li>Ansiedad, confusión y pérdida de memoria.</li>
+          <li>Cambios en la estructura y función del cerebro.</li>
+          <li>Comportamiento violento y paranoia.</li>
+          <li>Alucinaciones.</li>
+        </ul>
+        <p>Incluso en pequeñas cantidades produce efectos similares a otros estimulantes: aumento de la actividad física, disminución del apetito, respiración y ritmo cardíaco acelerados, y presión arterial y temperatura corporal elevadas. La metanfetamina aumenta la dopamina en el cerebro, reforzando fuertemente el deseo de repetir el consumo.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="videos" class="alt">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Acerca de</p>
+      <h2>Nuestros videos</h2>
+    </div>
+    <p style="color:var(--ink-dim); max-width:640px;">Estos videos están hechos con la intención de dar a conocer algunas consecuencias de drogarte, mostrando un efecto particular de las drogas: las alucinaciones.</p>
+    <div class="video-frame">
+      <img src="https://static.wixstatic.com/media/6e1702_e657ad47cf624c6f970c6d843b0460a3~mv2.png/v1/fill/w_520,h_432,al_c,q_85,enc_avif,quality_auto/0.png" alt="Miniatura de video sobre alucinaciones">
+    </div>
+  </div>
+</section>
+
+<section id="ayuda">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Proyectos</p>
+      <h2>¿Cómo ayudar a un amigo adicto?</h2>
+    </div>
+    <p style="color:var(--ink-dim);">¿Conoces a un adicto? Te diremos cómo ayudarlo, pero recuerda que se debe tratar el tema desde el respeto y el acompañamiento, para que no se sienta juzgado, atacado, ni solo. Recuerda también que para que un adicto deje de serlo es importante la presencia de profesionales.</p>
+
+    <ol class="pasos">
+      <li>
+        <h3>Aprende sobre lo que le ocurre</h3>
+        <p>Infórmate sobre la sustancia que consume, cómo es la adicción que sufre, y qué síntomas y consecuencias tiene en su cuerpo y su carácter. Esto te permitirá entenderle mejor y saber cómo actuar al pedir ayuda profesional. Te recomendamos consultar a expertos e investigar lugares especializados, como <a href="https://pymes.org.mx/pyme/narcoticos-anonimos-grupo-nuevo-amanecer-98485360.html" target="_blank" rel="noopener" style="color:var(--focus);">Narcóticos Anónimos Grupo Nuevo Amanecer</a>.</p>
+      </li>
+      <li>
+        <h3>Muestra que estás preocupado por su consumo</h3>
+        <p>Esto puede hacerle consciente de lo que le está ocurriendo. Hazle ver que te preocupa cómo se está comportando, lo que está descuidando, y las consecuencias que su consumo genera en su entorno. Resalta las situaciones difíciles derivadas de su consumo que pueden dañar a las personas que quiere.</p>
+      </li>
+      <li>
+        <h3>Ábrele los ojos ante el problema</h3>
+        <p>Es probable que te diga "que controla" o "que lo deja cuando quiera". Hazle ver la realidad sin echárselo en cara ni atacarlo: en lugar de insistir en lo negativo, muéstrale todo lo positivo que puede ganar si deja las drogas, para su salud, su economía, su seguridad y su entorno.</p>
+      </li>
+      <li>
+        <h3>Hazle saber que estás ahí para ayudarle</h3>
+        <p>Que puede contarte lo que le pasa y que estarás a su lado en todas las fases del proceso, sobre todo al iniciar un tratamiento de desintoxicación. Muchos adictos se sienten alejados de su entorno, y sentirse solos dificulta aún más pedir ayuda.</p>
+      </li>
+      <li>
+        <h3>Habla de la adicción con naturalidad</h3>
+        <p>Trátalo sin tabú: cuéntale historias de personas cercanas que también lo hayan superado. Así no se sentirá un caso raro ni se avergonzará, sino que lo verá como algo que muchas personas han vencido con ayuda profesional.</p>
+      </li>
+      <li>
+        <h3>Busca ayuda para poder ayudar</h3>
+        <p>Es normal no saber cómo actuar. Pide consejo a un experto sobre cómo intervenir, sin arriesgarte a dañar la amistad o herir a tu amigo sin querer.</p>
+      </li>
+      <li>
+        <h3>Ten paciencia</h3>
+        <p>Es probable que evite el tema, desvíe conversaciones o rechace tus sugerencias, e incluso se moleste. Sigue estos consejos de la mano de un experto, sin frustrarte: deja que el tiempo y tu apoyo le ayuden a ver que necesita empezar un tratamiento.</p>
+      </li>
+    </ol>
+
+    <div class="pasos-nota">
+      Recuerda: tu meta es convencer a tu amigo de que asista con profesionales. Él o ella te lo agradecerá.
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="alt">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Contacto</p>
+      <h2>Contáctanos</h2>
+    </div>
+
+    <div class="contacto-grid">
+      <div class="contacto-card">
+        <h3>Creadores de la página</h3>
+        <p>Con: Fran, Carrillos o Armando</p>
+        <a href="mailto:oxmasalud@gmail.com">oxmasalud@gmail.com</a>
+      </div>
+
+      <div class="contacto-card">
+        <h3>Para ayudar a un adicto</h3>
+        <p>Puedes acudir a este correo:</p>
+        <a href="mailto:lalienadelavida@salud.gob.mx">lalienadelavida@salud.gob.mx</a>
+        <ul>
+          <li><a href="https://www.gob.mx/salud/conadic/acciones-y-programas/centro-de-atencion-ciudadana-contra-las-adicciones-134381" target="_blank" rel="noopener">gob.mx/salud/conadic — Centro de Atención Ciudadana contra las Adicciones</a></li>
+          <li><a href="https://pymes.org.mx/pyme/narcoticos-anonimos-grupo-nuevo-amanecer-98485360.html" target="_blank" rel="noopener">Narcóticos Anónimos · Grupo Nuevo Amanecer</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:40px; color:var(--ink-dim); font-style:italic;">No estás solo, OXMS no te deja solo.</p>
+
+    <div class="suscribe">
+      <h3>Recibe nuestros correos</h3>
+      <form id="subscribeForm">
+        <input type="email" id="subscribeEmail" placeholder="Escribe tu email aquí" required>
+        <button type="submit">Suscríbete</button>
+      </form>
+      <p class="confirm" id="subscribeConfirm">¡Gracias por tu mensaje!</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2035 OXMS. Sitio recreado con fines de referencia.
+</footer>
+
+<script>
+  document.getElementById('subscribeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('subscribeConfirm').style.display = 'block';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
